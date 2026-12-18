@@ -2,68 +2,91 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyNow — погода по городам</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f80ed'/%3E%3Ccircle cx='24' cy='26' r='9' fill='%23ffd54a'/%3E%3Cpath d='M20 46a10 10 0 0 1 2-19.8A13 13 0 0 1 47 30a8 8 0 0 1-1 16z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Погода в любом городе — учебный проект на чистом JavaScript и Open-Meteo API">
+  <title>Погода — Weather App</title>
+
+  <!-- Иконка вкладки: встроенная SVG (солнце за облаком), отдельный файл не нужен -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ccircle cx='24' cy='24' r='11' fill='%23fbbf24'/%3E%3Cpath d='M20 48h26a9 9 0 0 0 0-18 12 12 0 0 0-23 3 7.5 7.5 0 0 0-3 15z' fill='%23fff'/%3E%3C/svg%3E">
+
   <link rel="stylesheet" href="normalize.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
-    <header class="header">
-      <h1>☁️ SkyNow</h1>
-      <p>Погода в любом городе мира</p>
-    </header>
+    <section class="card" aria-labelledby="app-title">
 
-    <section class="panel">
-      <form id="searchForm" class="search" autocomplete="off">
-        <input id="cityInput" type="text" placeholder="Введите город, например Бишкек" aria-label="Город">
-        <button id="searchBtn" type="submit">Найти</button>
-        <button id="geoBtn" type="button" title="Моё местоположение">📍</button>
+      <!-- Шапка: название + статус API -->
+      <header class="card__header">
+        <h1 id="app-title" class="card__title">Погода</h1>
+        <span id="api-status" class="status status--checking" role="status" aria-live="polite">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__text">Checking API…</span>
+        </span>
+      </header>
+
+      <!-- Поиск города -->
+      <form id="search-form" class="search" autocomplete="off" novalidate>
+        <label for="city-input" class="visually-hidden">Название города</label>
+        <input id="city-input" class="search__input" type="search"
+               placeholder="Например, Бишкек" maxlength="60" enterkeyhint="search">
+        <button id="search-button" class="search__button" type="submit">Найти</button>
       </form>
-      <p id="inputError" class="input-error" hidden></p>
-      <div class="toolbar">
-        <span id="apiStatus" class="api-status" role="status">API: проверка…</span>
-        <button id="unitBtn" class="unit-btn" type="button" aria-label="Переключить единицы">°C</button>
-      </div>
-      <div id="status" class="status" hidden></div>
-    </section>
 
-    <section id="current" class="card current" hidden>
-      <div class="current-top">
-        <div>
-          <h2 id="place"></h2>
-          <p id="desc" class="desc"></p>
+      <!-- Избранное и история (заполняются из script.js) -->
+      <div id="favorites" class="chips" hidden></div>
+      <div id="history" class="chips" hidden></div>
+
+      <!-- Сообщение об ошибке -->
+      <div id="message" class="message" role="alert" hidden></div>
+
+      <!-- Индикатор загрузки -->
+      <div id="loader" class="loader" hidden>
+        <span class="loader__spinner" aria-hidden="true"></span>
+        <span>Загружаем данные…</span>
+      </div>
+
+      <!-- Карточка с погодой -->
+      <article id="weather" class="weather" hidden>
+        <div class="weather__top">
+          <div>
+            <h2 id="weather-city" class="weather__city"></h2>
+            <p id="weather-region" class="weather__region"></p>
+          </div>
+          <button id="favorite-button" class="icon-button" type="button"
+                  aria-pressed="false" title="Добавить в избранное">☆</button>
         </div>
-        <div id="icon" class="icon"></div>
-      </div>
-      <div id="temp" class="temp"></div>
-      <ul class="details">
-        <li><span>Ощущается</span><b id="feels"></b></li>
-        <li><span>Влажность</span><b id="humidity"></b></li>
-        <li><span>Ветер</span><b id="wind"></b></li>
-      </ul>
-      <button id="copyBtn" class="link-btn" type="button">Скопировать сводку</button>
+
+        <div class="weather__main">
+          <span id="weather-icon" class="weather__icon" aria-hidden="true"></span>
+          <span id="weather-temp" class="weather__temp"></span>
+        </div>
+        <p id="weather-desc" class="weather__desc"></p>
+
+        <dl class="details">
+          <div class="details__item"><dt>Ощущается</dt><dd id="weather-feels"></dd></div>
+          <div class="details__item"><dt>Влажность</dt><dd id="weather-humidity"></dd></div>
+          <div class="details__item"><dt>Ветер</dt><dd id="weather-wind"></dd></div>
+        </dl>
+
+        <ul id="forecast" class="forecast" aria-label="Прогноз на 4 дня"></ul>
+
+        <div class="actions">
+          <button id="copy-button" class="button" type="button">Копировать</button>
+          <button id="refresh-button" class="button" type="button">Обновить</button>
+          <button id="unit-button" class="button" type="button" title="Переключить единицы">°C / °F</button>
+        </div>
+
+        <p id="updated-at" class="weather__updated"></p>
+      </article>
     </section>
 
-    <section id="forecastBox" class="card" hidden>
-      <h3>Прогноз на 5 дней</h3>
-      <ul id="forecast" class="forecast"></ul>
-    </section>
-
-    <section class="card">
-      <div class="history-head">
-        <h3>Недавние города</h3>
-        <button id="clearHistory" class="link-btn" type="button">Очистить</button>
-      </div>
-      <p id="historyEmpty" class="empty">Пока пусто. Найдите первый город.</p>
-      <ul id="historyList" class="chips"></ul>
-    </section>
-
-    <footer class="footer">Данные: Open-Meteo · Учебный проект, группа SCA-25A</footer>
+    <p class="footer">
+      Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo API</a>
+    </p>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
+
