@@ -9,7 +9,7 @@ live demo : t https://asemkka.github.io/weather-app/
 Figma mockup :https://www.figma.com/proto/aWtqWxOAhlSsFXls7WExNv/dddddd--Community-?node-id=2-44&p=f&t=CVtq1vOTrl5V6jRI-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1
 
 
-Presentation (PDF) : https://nagima465.github.io/weather-app/presentation.pdf 
+Presentation (PDF) : https://drive.google.com/file/d/1oL3Z82THyZuPV8jNyAbQxlOHJHe6kgQS/view?usp=sharing
 
 
 
