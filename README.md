@@ -5,9 +5,7 @@ Course project: **Web Programming and Design (Frontend)**, Ala-Too International
 
 ## Links
 
-| What | Link |
-|------|------|
-| Live site |  |
+
 
 
 Add files via upload
