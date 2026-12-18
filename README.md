@@ -6,7 +6,7 @@ Course project: **Web Programming and Design (Frontend)**, Ala-Too International
 ## Links
 live demo : https://nagima465.github.io/weather-app/
 
-Figma mockup : https://www.figma.com/design/mHpt76VwCqxINbndFJzESl/Weather-App-with-API-Integration 
+Figma mockup :https://www.figma.com/proto/aWtqWxOAhlSsFXls7WExNv/dddddd--Community-?node-id=2-44&p=f&t=CVtq1vOTrl5V6jRI-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1
 
 
 Presentation (PDF) : https://nagima465.github.io/weather-app/presentation.pdf 
