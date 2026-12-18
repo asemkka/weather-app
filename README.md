@@ -12,7 +12,6 @@ Figma mockup : https://www.figma.com/design/mHpt76VwCqxINbndFJzESl/Weather-App-w
 Presentation (PDF) : https://nagima465.github.io/weather-app/presentation.pdf 
 
 
-Add files via upload
 
 ## Features
 
